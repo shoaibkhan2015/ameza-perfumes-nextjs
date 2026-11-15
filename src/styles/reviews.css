@@ -7,3 +7,4 @@
 .am-review-honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 .am-review-demo{font:13px/1.6 system-ui,sans-serif;color:#756244}.am-review-pages{display:flex;align-items:center;gap:14px;margin-top:20px}
 @media(max-width:600px){.am-review-fields{grid-template-columns:1fr}.am-review-form{padding:18px}}
+.am-card__reviews{letter-spacing:normal;font-size:12px}.am-card__reviews a{text-decoration:none}.am-card__reviews a:hover{text-decoration:underline}

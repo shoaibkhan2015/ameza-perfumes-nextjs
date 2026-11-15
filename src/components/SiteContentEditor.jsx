@@ -16,7 +16,6 @@ const GROUPS = [
   { label: 'Promotion', fields: [['offer', 'Offer banner']] },
   { label: 'Reviews', fields: [['reviews', 'Customer reviews']] },
   { label: 'FAQs', fields: [['faqSection', 'FAQ heading'], ['faq', 'Questions & answers']] },
-  { label: 'Newsletter', fields: [['newsletter', 'Newsletter content']] },
   { label: 'Brand film', fields: [['video', 'Video & side copy']] },
   { label: 'About page', fields: [['pageSections', 'About/contact page sections'], ['about', 'About content'], ['values', 'Brand values']] },
   { label: 'Contact page', fields: [['contactSection', 'Contact form labels'], ['contact', 'Contact details']] },
@@ -40,8 +39,8 @@ const getItemLabel = (item, index) => {
   return `Item ${index + 1}`;
 };
 const ORDER_OPTIONS = {
-  home: { hero: 'Homepage hero', trust: 'Trust messages', tiles: 'Collection tiles', moods: 'Mood finder', bestsellers: 'Bestsellers', offer: 'Promotion', video: 'Brand film', newArrivals: 'New arrivals', reviews: 'Customer reviews', faq: 'FAQs', newsletter: 'Newsletter' },
-  pageSections: { about: 'About section', values: 'Brand values', video: 'Brand film', reviews: 'Reviews', newsletter: 'Newsletter', contact: 'Contact information', faq: 'FAQs', main: 'Product details', story: 'Product story', recommendations: 'Recommendations' },
+  home: { hero: 'Homepage hero', trust: 'Trust messages', tiles: 'Collection tiles', moods: 'Mood finder', bestsellers: 'Bestsellers', offer: 'Promotion', video: 'Brand film', newArrivals: 'New arrivals', reviews: 'Customer reviews', faq: 'FAQs' },
+  pageSections: { about: 'About section', values: 'Brand values', video: 'Brand film', reviews: 'Reviews', contact: 'Contact information', faq: 'FAQs', main: 'Product details', story: 'Product story', recommendations: 'Recommendations' },
 };
 
 function updateAtPath(source, path, value) {

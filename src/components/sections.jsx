@@ -6,7 +6,6 @@ import CustomerReviews from './CustomerReviews.jsx';
 import CollectionImage from './CollectionImage.jsx';
 import { collectionTileImage } from '../lib/collection-images.js';
 import ProductCard from './ProductCard.jsx';
-import { NewsletterForm } from './Footer.jsx';
 import { api } from '../lib/api.js';
 import { useApi } from '../lib/hooks.js';
 import * as C from '../data/siteContent.js';
@@ -174,17 +173,6 @@ export function Faq() {
       <div className="am-head" data-reveal><div><p className="am-eb">{section.eyebrow}</p><h2 className="am-h">{section.heading}</h2></div></div>
       {C.faq.map((f, i) => <details key={i} data-reveal><summary>{f.q}</summary><p>{f.a}</p></details>)}
     </div></section>
-  );
-}
-
-// ---- sections/am-newsletter.liquid
-export function Newsletter() {
-  const n = C.newsletter;
-  return (
-    <section className="am-sec"><div className="am-wrap"><div className="am-nl" data-reveal>
-      <p className="am-eb">{n.eyebrow}</p><h2 className="am-h">{n.heading}</h2><p>{n.text}</p>
-      <NewsletterForm id="am-nl" button={n.button} />
-    </div></div></section>
   );
 }
 

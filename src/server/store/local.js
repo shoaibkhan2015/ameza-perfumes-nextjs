@@ -16,6 +16,10 @@ const save = () => fs.writeFileSync(dbFile, JSON.stringify(db, null, 1));
 
 export const name = 'local (data/seed.json)';
 
+export async function getShippingSettings() {
+  return { defaultFee: Number(process.env.SHIPPING_FEE ?? 250), allowOtherCities: true, cities: [] };
+}
+
 export async function loadCatalog() {
   const seed = readJson(seedFile, { products: [], collections: [] });
   const now = Date.now();

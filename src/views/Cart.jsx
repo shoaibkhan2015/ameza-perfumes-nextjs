@@ -14,8 +14,6 @@ export default function Cart() {
   const router = useRouter();
   useEffect(() => { c.refresh(); /* check latest prices/stock when the page opens */ }, []); // eslint-disable-line
 
-  const th = c.freeOver;
-  const pct = Math.min(100, Math.floor((c.total * 100) / th));
   return (
     <>
       <section className="am-sec"><div className="am-wrap">
@@ -25,10 +23,6 @@ export default function Cart() {
         </div>
         {c.count > 0 ? (
           <>
-            <div className="am-fs">
-              <p style={{ margin: 0 }}>{c.total >= th ? <>🎉 You've unlocked <b>FREE delivery</b>!</> : <>Add <b>{money(th - c.total)}</b> more for <b>FREE delivery</b> 🚚</>}</p>
-              <div className="am-bar"><u style={{ width: pct + '%' }} /></div>
-            </div>
             <form className="cp" onSubmit={e => { e.preventDefault(); router.push('/checkout'); }}>
               <div className="cp__items">
                 {c.lines.map(l => (

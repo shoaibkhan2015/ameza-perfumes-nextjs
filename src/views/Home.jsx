@@ -2,7 +2,7 @@
 import { Fragment } from 'react';
 import PerfumeScroll from '../components/PerfumeScroll.jsx';
 import MoodPicker from '../components/MoodPicker.jsx';
-import { Faq, Newsletter, Offer, ProductRail, Reviews, Tiles, Trust, Video } from '../components/sections.jsx';
+import { Faq, Offer, ProductRail, Reviews, Tiles, Trust, Video } from '../components/sections.jsx';
 import { useTitle } from '../lib/hooks.js';
 import { SHOP_NAME } from '../lib/format.js';
 import { home } from '../data/siteContent.js';
@@ -21,7 +21,6 @@ export default function Home() {
     newArrivals: <ProductRail {...home.newArrivals} navigation />,
     reviews: <Reviews />,
     faq: <Faq />,
-    newsletter: <Newsletter />,
   };
   return (
     <>

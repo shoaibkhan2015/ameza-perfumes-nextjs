@@ -32,6 +32,8 @@
 .admin-discount-preview>div:last-child span{color:inherit;font-weight:700}
 .admin-content-editor{max-width:1400px;margin:0 auto}
 .admin-content-form{display:grid;gap:0}
+.admin-shipping-form .admin-checkbox input[type=checkbox]{display:inline-block;width:16px;height:16px;min-width:16px;flex:0 0 16px;padding:0;margin:0;box-shadow:none}
+.admin-shipping-form .admin-content-group>.admin-text-button{justify-self:start}
 .admin-content-group{display:grid;gap:16px;padding:24px 0;border-top:1px solid rgba(184,134,43,.18)}
 .admin-content-group h3{margin:0;color:#805a15;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
 .admin-content-group label{display:grid;min-width:0;gap:7px;color:#403a30;font-size:12px;font-weight:650;letter-spacing:.02em}

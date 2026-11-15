@@ -2,7 +2,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { api } from './api.js';
-import { FREE_DELIVERY_OVER } from '../data/siteContent.js';
 
 const KEY = 'ameza-cart-v1';
 const Ctx = createContext(null);
@@ -16,14 +15,11 @@ export function CartProvider({ children }) {
   const [stored, setStored] = useState(null);
   const state = stored || EMPTY;
   const setState = useCallback(next => setStored(s => (typeof next === 'function' ? next(s || load()) : next)), []);
-  const [freeOver, setFreeOver] = useState(FREE_DELIVERY_OVER);
   const [toast, setToast] = useState({ on: false, key: 0 });
-  const [bar, setBar] = useState(0);
   const timer = useRef();
 
   useEffect(() => { setStored(s => s || load()); }, []);
   useEffect(() => { if (stored) try { localStorage.setItem(KEY, JSON.stringify(stored)); } catch { /* private mode */ } }, [stored]);
-  useEffect(() => { api('/config').then(c => setFreeOver(c.freeShippingOver)).catch(() => {}); }, []);
 
   const lines = state.lines;
   const count = lines.reduce((s, l) => s + l.quantity, 0);
@@ -31,9 +27,7 @@ export function CartProvider({ children }) {
 
   const showToast = useCallback(() => {
     setToast(t => ({ on: true, key: t.key + 1 }));
-    setBar(0);
     clearTimeout(timer.current);
-    setTimeout(() => setBar(1), 60);
     timer.current = setTimeout(() => setToast(t => ({ ...t, on: false })), 5200);
   }, []);
 
@@ -67,20 +61,16 @@ export function CartProvider({ children }) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [JSON.stringify(lines.map(l => [l.variantId, l.quantity]))]);
 
-  const value = useMemo(() => ({ lines, count, total, note: state.note, freeOver, add, setQty, remove, setNote, clear, refresh }),
-    [lines, count, total, state.note, freeOver, add, setQty, remove, setNote, clear, refresh]);
+  const value = useMemo(() => ({ lines, count, total, note: state.note, add, setQty, remove, setNote, clear, refresh }),
+    [lines, count, total, state.note, add, setQty, remove, setNote, clear, refresh]);
 
-  const rem = Math.max(0, freeOver - total), pct = Math.min(100, (total / freeOver) * 100);
   return (
     <Ctx.Provider value={value}>
       {children}
       {/* the "Added to cart" popup (was created by assets/ameza-store.js) */}
       <div className={'am-ct' + (toast.on ? ' on' : '')}>
         <b>✓ Added to cart</b> · <Link href="/cart">View cart</Link>
-        <div style={{ marginTop: 6 }}>
-          {rem ? <>Add <b>Rs {Math.round(rem).toLocaleString()}</b> more for <b>FREE delivery</b> 🚚</> : <>🎉 You unlocked <b>FREE delivery</b>!</>}
-        </div>
-        <div className="am-bar"><u style={{ width: bar ? pct + '%' : undefined }} /></div>
+        <div style={{ marginTop: 6 }}>Delivery charges are calculated by city at checkout.</div>
       </div>
     </Ctx.Provider>
   );

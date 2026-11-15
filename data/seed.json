@@ -208,7 +208,7 @@
   {
    "handle": "shipping-policy",
    "title": "Shipping policy",
-   "content_html": "<p>We deliver across Pakistan. Major cities: 2–3 working days. Rest of Pakistan: 3–5 working days.</p><p>Delivery is free on orders above Rs 5,000. Cash on delivery is available on every order.</p><p><em>Replace this text with your final shipping policy.</em></p>"
+   "content_html": "<p>We deliver across Pakistan. Major cities: 2–3 working days. Rest of Pakistan: 3–5 working days.</p><p>Delivery charges vary by city and are shown at checkout. Cash on delivery is available on every order.</p><p><em>Replace this text with your final shipping policy.</em></p>"
   },
   {
    "handle": "refund-policy",

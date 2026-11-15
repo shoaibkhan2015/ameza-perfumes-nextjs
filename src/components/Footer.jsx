@@ -1,7 +1,5 @@
-import { useState } from 'react';
 import Link from 'next/link';
-import { api } from '../lib/api.js';
-import { footer, footerMenu, mainMenu, newsletter, site } from '../data/siteContent.js';
+import { footer, footerMenu, mainMenu, site } from '../data/siteContent.js';
 
 const ICONS = {
   instagram: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none" /></svg>,
@@ -12,27 +10,6 @@ const ICONS = {
   x: <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3L14.2 10.6 22 21h-6.1l-4.8-6.3L5.6 21h-3l7-8.100L2 3h6.3l4.3 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z" /></svg>,
   pinterest: <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.600 19.300c-.1-.8-.2-2 0-2.900l1.200-5s-.3-.6-.3-1.500c0-1.400.8-2.400 1.800-2.400.9 0 1.300.6 1.300 1.400 0 .9-.5 2.100-.8 3.300-.2 1 .5 1.800 1.500 1.800 1.800 0 3.200-1.900 3.200-4.600 0-2.400-1.700-4.100-4.200-4.100-2.900 0-4.600 2.200-4.600 4.400 0 .9.300 1.800.8 2.300.1.100.1.200.1.300l-.3 1.200c0 .2-.2.2-.4.100-1.300-.6-2.100-2.500-2.100-4 0-3.300 2.400-6.400 6.900-6.400 3.600 0 6.400 2.600 6.400 6 0 3.600-2.300 6.500-5.400 6.500-1.100 0-2.100-.6-2.400-1.200l-.7 2.500c-.2.900-.9 2.100-1.300 2.800A10 10 0 1 0 12 2z" /></svg>,
 };
-
-export function NewsletterForm({ id, button, tag }) {
-  const [state, setState] = useState({ busy: false, ok: false, err: '' });
-  const submit = async e => {
-    e.preventDefault();
-    const email = new FormData(e.currentTarget).get('email');
-    setState({ busy: true, ok: false, err: '' });
-    try { await api('/newsletter', { method: 'POST', body: { email } }); setState({ busy: false, ok: true, err: '' }); e.target.reset(); }
-    catch (er) { setState({ busy: false, ok: false, err: er.message }); }
-  };
-  return (
-    <>
-      <form id={id} onSubmit={submit}>
-        <input type="email" name="email" required placeholder="Email address" autoComplete="email" />
-        <button className="am-btn" disabled={state.busy}>{button}</button>
-      </form>
-      {state.ok && <p className="am-msg ok">Thanks for subscribing ✓</p>}
-      {state.err && <p className="am-msg err">{state.err}</p>}
-    </>
-  );
-}
 
 const Ext = ({ item }) => (item.url.startsWith('/') ? <Link href={item.url}>{item.title}</Link> : <a href={item.url}>{item.title}</a>);
 
@@ -54,10 +31,8 @@ export default function Footer() {
         </div>
         <div><h4>{footer.title1}</h4>{mainMenu.map(l => <Ext key={l.url} item={l} />)}</div>
         <div><h4>{footer.title2}</h4>{footerMenu.map(l => <Ext key={l.url} item={l} />)}</div>
-        <div className="am-ft__nl">
-          <h4>{footer.newsletterHeading}</h4>
-          <p>{footer.nlText}</p>
-          <NewsletterForm id="am-ft-nl" button={newsletter.button} />
+        <div className="am-ft__contact">
+          <h4>Contact</h4>
           {site.phone && <p style={{ marginTop: 16 }}>📞 {site.phone}</p>}
           {site.email && <p>✉️ {site.email}</p>}
           {site.address && <p>📍 {site.address}</p>}

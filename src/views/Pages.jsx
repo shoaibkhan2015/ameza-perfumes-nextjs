@@ -1,7 +1,7 @@
 'use client';
 import { Fragment } from 'react';
 import { useParams } from 'next/navigation';
-import { AboutHero, Contact, Faq, Newsletter, Reviews, Values, Video } from '../components/sections.jsx';
+import { AboutHero, Contact, Faq, Reviews, Values, Video } from '../components/sections.jsx';
 import NotFound from './NotFound.jsx';
 import { useApi, useTitle } from '../lib/hooks.js';
 import { SHOP_NAME } from '../lib/format.js';
@@ -10,7 +10,7 @@ import { pageSections } from '../data/siteContent.js';
 // templates/page.about.json
 const About = () => {
   useTitle('About');
-  const sections = { about: <AboutHero />, values: <Values />, video: <Video />, reviews: <Reviews />, newsletter: <Newsletter /> };
+  const sections = { about: <AboutHero />, values: <Values />, video: <Video />, reviews: <Reviews /> };
   return <>{pageSections.aboutOrder.map(name => pageSections.aboutVisibility[name] !== false && sections[name] ? <Fragment key={name}>{sections[name]}</Fragment> : null)}</>;
 };
 // templates/page.contact.json

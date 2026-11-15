@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import ProductCard from '../components/ProductCard.jsx';
 import CollectionImage from '../components/CollectionImage.jsx';
-import { Newsletter } from '../components/sections.jsx';
 import NotFound from './NotFound.jsx';
 import { useApi, useTitle } from '../lib/hooks.js';
 
@@ -103,7 +102,6 @@ export default function Collection() {
           </div>
         </div>
       </div></section>
-      <Newsletter />
     </>
   );
 }

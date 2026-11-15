@@ -5,7 +5,8 @@ import { store, storeName } from './store/index.js';
 import { catalog, findCollection, SORTS, sortProducts, searchProducts } from './lib/catalog.js';
 import { sendNewOrderNotification } from './lib/order-notification.js';
 import { isPaymentMethodAvailable, paymentMethods } from './lib/payment-methods.js';
-import { FREE_SHIPPING_OVER, SHIPPING_FEE, isEmail, clean, rateLimited } from './lib/util.js';
+import { SHIPPING_FEE, isEmail, clean, rateLimited } from './lib/util.js';
+import { calculateShipping, validateShippingSettings, normalizeCity } from '../lib/shipping.js';
 
 const json = (data, status = 200) => NextResponse.json(data, { status });
 const tooMany = () => json({ error: 'Too many requests, please try again in a minute.' }, 429);
@@ -42,12 +43,19 @@ const publicCollection = (collection, collections) => {
 // ---------------------------------------------------------------- health / config
 export const health = () => json({ ok: true, store: storeName });
 export const getConfig = () => json({
-  freeShippingOver: FREE_SHIPPING_OVER,
   shippingFee: SHIPPING_FEE,
   currency: 'PKR',
   paymentMethods: paymentMethods(),
 });
 export const getStatus = () => json({ store: storeName });
+export const getShipping = async () => {
+  try {
+    return NextResponse.json(validateShippingSettings(await store.getShippingSettings()), { headers: { 'Cache-Control': 'no-store' } });
+  } catch (error) {
+    console.error('Shipping settings:', error.message);
+    return json({ error: 'Shipping settings are temporarily unavailable. Please try again.' }, 503);
+  }
+};
 
 // ---------------------------------------------------------------- products
 export const listProducts = wrap(async req => {
@@ -211,8 +219,14 @@ export const createOrder = wrap(async req => {
     if (!ok) return json({ error: 'That discount code is not valid.' }, 400);
     discount = Math.round((subtotal * d.percent) / 100); discountCode = d.code;
   }
-  const shipping = subtotal >= FREE_SHIPPING_OVER ? 0 : SHIPPING_FEE;
-  const total = subtotal - discount + shipping;
+  let settings;
+  try { settings = validateShippingSettings(await store.getShippingSettings()); }
+  catch { return json({ error: 'Shipping settings are temporarily unavailable. Please try again.' }, 503); }
+  let shipping;
+  try { shipping = calculateShipping(settings, a.city, subtotal); }
+  catch (error) { return json({ error: error.message }, 400); }
+  address.city = settings.cities.find(row => row.city.toLowerCase() === normalizeCity(a.city).toLowerCase())?.city || normalizeCity(a.city);
+  const total = Math.round((subtotal - discount + shipping) * 100) / 100;
   const user = await currentUser(req);
 
   const order = await store.createOrder({

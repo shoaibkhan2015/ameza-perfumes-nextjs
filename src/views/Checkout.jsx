@@ -7,13 +7,13 @@ import { useAuth } from '../lib/auth.jsx';
 import { useCart } from '../lib/cart.jsx';
 import { bottleUrl, discountPct, money } from '../lib/format.js';
 import { useTitle } from '../lib/hooks.js';
+import { calculateShipping, deliveryCityOptions } from '../lib/shipping.js';
 
 // Prices are re-calculated on the server; wallet transfers are verified manually.
 export default function Checkout() {
   useTitle('Checkout');
   const c = useCart(), { user, token } = useAuth(), router = useRouter();
   const [cfg, setCfg] = useState({
-    freeShippingOver: 5000,
     shippingFee: 250,
     paymentMethods: { cod: { enabled: true }, jazzcash: { enabled: false }, easypaisa: { enabled: false } },
   });
@@ -21,6 +21,20 @@ export default function Checkout() {
   const [code, setCode] = useState(''), [applied, setApplied] = useState(null), [codeErr, setCodeErr] = useState('');
   const [busy, setBusy] = useState(false), [err, setErr] = useState('');
   const [paymentMethod, setPaymentMethod] = useState('cod');
+  const [shippingSettings, setShippingSettings] = useState(null);
+  const [shippingError, setShippingError] = useState('');
+  const [shippingLoading, setShippingLoading] = useState(true);
+  const [city, setCity] = useState('');
+  const [shippingAttempt, setShippingAttempt] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    setShippingLoading(true); setShippingError('');
+    api('/shipping').then(value => { if (active) setShippingSettings(value); })
+      .catch(error => { if (active) { setShippingSettings(null); setShippingError(error.message); } })
+      .finally(() => { if (active) setShippingLoading(false); });
+    return () => { active = false; };
+  }, [shippingAttempt]);
 
   useEffect(() => {
     let active = true;
@@ -39,9 +53,14 @@ export default function Checkout() {
   }, [c.count > 0]);
 
   const subtotal = c.total;
+  const cityOptions = deliveryCityOptions(shippingSettings);
   const discount = applied ? Math.round((subtotal * applied.percent) / 100) : 0;
-  const shipping = subtotal >= cfg.freeShippingOver ? 0 : cfg.shippingFee;
-  const total = subtotal - discount + shipping;
+  let shipping = null, cityError = '';
+  if (shippingSettings && city) {
+    try { shipping = calculateShipping(shippingSettings, city, subtotal); }
+    catch (error) { cityError = error.message; }
+  }
+  const total = shipping === null ? null : Math.round((subtotal - discount + shipping) * 100) / 100;
 
   const apply = async () => {
     setCodeErr('');
@@ -49,7 +68,9 @@ export default function Checkout() {
     catch (e) { setApplied(null); setCodeErr(e.message); }
   };
   const submit = async e => {
-    e.preventDefault(); setBusy(true); setErr('');
+    e.preventDefault();
+    if (shipping === null || shippingLoading) { setErr(cityError || shippingError || 'Select a delivery city before placing your order.'); return; }
+    setBusy(true); setErr('');
     const f = Object.fromEntries(new FormData(e.currentTarget));
     try {
       const { order } = await api('/orders', { method: 'POST', token, body: {
@@ -82,9 +103,12 @@ export default function Checkout() {
           </div>
           <label>Address<input name="address1" required autoComplete="street-address" /></label>
           <div className="co__row2">
-            <label>City<input name="city" required autoComplete="address-level2" /></label>
+            <label>City<select name="city" required autoComplete="address-level2" disabled={shippingLoading || !shippingSettings || !cityOptions.length} value={city} onChange={e => setCity(e.target.value)}><option value="">{shippingLoading ? 'Loading cities…' : shippingSettings && !cityOptions.length ? 'No delivery cities available' : 'Select delivery city'}</option>{cityOptions.map(name => <option key={name} value={name}>{name}</option>)}</select></label>
             <label>Postal code (optional)<input name="zip" autoComplete="postal-code" /></label>
           </div>
+          {shippingLoading && <p role="status">Loading delivery rates…</p>}
+          {shippingError && <p className="am-err" role="alert">{shippingError} <button type="button" onClick={() => setShippingAttempt(value => value + 1)}>Retry</button></p>}
+          {cityError && <p className="am-err" role="alert">{cityError}</p>}
           <h3>Payment</h3>
           <div className="co__payment-options">
             <label className={`co__payment-option${paymentMethod === 'cod' ? ' is-selected' : ''}`}>
@@ -160,9 +184,9 @@ export default function Checkout() {
           {codeErr && <p className="am-msg err" style={{ marginTop: -6 }}>{codeErr}</p>}
           <div className="cp__line"><span>Subtotal</span><b>{money(subtotal)}</b></div>
           {applied && <div className="cp__line disc"><span>Discount ({applied.code})</span><b>−{money(discount)}</b></div>}
-          <div className="cp__line"><span>Shipping</span><b>{shipping ? money(shipping) : 'Free'}</b></div>
-          <div className="cp__line"><span><b>Total</b></span><b>{money(total)}</b></div>
-          <button className="am-btn" type="submit" form="co" disabled={busy}>{busy ? 'Placing order…' : 'Place order'}</button>
+          <div className="cp__line"><span>Shipping</span><b>{shipping === null ? 'Select delivery city' : shipping ? money(shipping) : 'Free'}</b></div>
+          <div className="cp__line"><span><b>Total</b></span><b>{total === null ? '—' : money(total)}</b></div>
+          <button className="am-btn" type="submit" form="co" disabled={busy || shippingLoading || shipping === null}>{busy ? 'Placing order…' : 'Place order'}</button>
           <div className="cp__trust"><span>{paymentMethod === 'cod' ? '💵 Pay on delivery' : '🔐 Wallet transfer verified manually'}</span><span>🔄 7-day easy returns</span><span>✅ 100% authentic</span></div>
         </aside>
       </div>

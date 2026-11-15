@@ -1,0 +1,15 @@
+# City-wise shipping
+
+Apply `supabase/shipping.sql` in the existing project's Supabase SQL Editor after `schema.sql` and `admin.sql`. It creates shipping tables and read/save functions with admin-only writes. It does not alter historical orders. The initial default rate is PKR 250; adjust it in the dashboard if your deployment previously used another `SHIPPING_FEE`.
+
+If saving reports “DELETE requires a WHERE clause”, re-run the updated `supabase/shipping.sql`. It replaces the save function with a filtered delete of removed cities and an upsert of submitted rates, compatible with Supabase safe-update mode. Re-running the script preserves saved shipping rates and settings; retry the form after applying it.
+
+In **Admin → Shipping Settings**, set the default charge, add city names and charges, mark unsupported cities, and save. Removing a city makes it follow the default rule. Disable “Deliver to other cities” to accept only listed supported cities. Changes are saved together in a database transaction. Existing admin accounts retain access.
+
+Checkout uses a dropdown of major Pakistani cities plus admin-configured cities when the default rule is enabled. Cities without a specific rate use the default charge, and explicitly unsupported cities are excluded. When disabled, checkout offers only supported configured cities. Explicitly unsupported cities always fail, regardless of order value. City matching ignores case and repeated whitespace.
+
+Shipping is charged at the configured city or default rate for every order value, including orders at or above PKR 5,000. There is no automatic free-shipping threshold; `FREE_SHIPPING_OVER` is no longer used. A rate of zero is only applied when explicitly configured. `SHIPPING_FEE` is only used in local mode, which has no admin database. Configured deployments require the migration: database failures block checkout instead of silently charging an incorrect fallback.
+
+`GET /api/shipping` reads current settings without caching. Checkout calculates an immediate preview using the shared shipping calculator. `POST /api/orders` reads current database settings again, reprices the cart, and calculates shipping independently of browser totals for every payment method. The city is stored in `orders.shipping_address.city` and the fee in `orders.shipping`; no order schema change is needed. An admin rate change during checkout takes effect when the order is submitted.
+
+Run `node --test tests/shipping.test.mjs tests/shipping-api.test.mjs` (Node 24) and `npm run build`. In environments that prohibit spawning test processes, add `--test-isolation=none`. The API tests use mocked database/catalog/payment adapters and do not create real orders. After applying the migration, verify admin save/reload with an admin and deny writes as a customer; test a configured city, an unlisted city with fallback on/off, and a blocked city at checkout. Verify COD and wallet orders below/at/above PKR 5,000, with a coupon, and confirm saved city, shipping, and total in Orders.

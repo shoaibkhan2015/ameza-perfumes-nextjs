@@ -1,4 +1,3 @@
-export const FREE_SHIPPING_OVER = Number(process.env.FREE_SHIPPING_OVER ?? 5000);
 export const SHIPPING_FEE = Number(process.env.SHIPPING_FEE ?? 250);
 
 export const isEmail = s => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(s || '').trim());

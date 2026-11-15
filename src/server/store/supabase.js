@@ -18,6 +18,12 @@ const sb = createClient(process.env.SUPABASE_URL, serviceRoleKey, {
 });
 export const name = 'Supabase';
 
+export async function getShippingSettings() {
+  const { data, error } = await sb.rpc('get_shipping_settings');
+  if (error || !data) throw new Error('Shipping settings unavailable. Apply supabase/shipping.sql and try again.');
+  return data;
+}
+
 const must = ({ data, error }) => { if (error) throw new Error(error.message); return data; };
 
 export async function loadCatalog() {

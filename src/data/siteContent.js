@@ -2,7 +2,6 @@
 // (templates/*.json + the defaults in each section's {% schema %}).
 // Edit here to change copy on the site.
 
-export const FREE_DELIVERY_OVER = 5000; // Rs — the server uses FREE_SHIPPING_OVER from .env
 
 function normalizeWhatsappNumber(value) {
   const raw = String(value || '').trim();
@@ -124,8 +123,6 @@ const baseContent = {
   footer: {
     about: 'Long-lasting eau de parfum, blended for our climate and made to be remembered. Crafted in small batches in Pakistan.',
     title1: 'Shop', title2: 'Help',
-    newsletterHeading: 'Stay in the loop',
-    nlText: 'Get 10% off your first order and early access to new drops.',
     social: [
       { platform: 'instagram', url: 'https://instagram.com/' },
       { platform: 'facebook', url: 'https://facebook.com/' },
@@ -171,7 +168,7 @@ const baseContent = {
   },
   offer: {
     eyebrow: 'Limited time', heading: 'Buy 2, save 15% — today only',
-    text: 'Apna jodi perfume chunein. Code checkout par lagayein aur 15% off payen. Free delivery Rs 5,000 se upar.',
+    text: 'Apna jodi perfume chunein. Code checkout par lagayein aur 15% off payen. Delivery charges aap ke shehar ke mutabiq checkout par lagenge.',
     code: 'AMEZA15', end: '', button: 'Claim the offer', link: '/collections/all', image: '',
   },
   reviews: {
@@ -187,14 +184,10 @@ const baseContent = {
   },
   faq: [
     { q: 'Kya perfumes original aur long-lasting hain?', a: 'Ji haan. Har bottle 100% authentic hai aur Eau de Parfum concentration ki wajah se 8-10 ghante tak chalti hai.' },
-    { q: 'Delivery mein kitna time lagta hai?', a: 'Major cities mein 2-3 din, baaqi Pakistan mein 3-5 din. Rs 5,000 se upar order par delivery free hai.' },
+    { q: 'Delivery mein kitna time lagta hai?', a: 'Major cities mein 2-3 din, baaqi Pakistan mein 3-5 din. Delivery charges aap ke shehar ke mutabiq checkout par lagenge.' },
     { q: 'Cash on delivery available hai?', a: 'Bilkul. Aap parcel dekh kar payment kar sakte hain.' },
     { q: 'Agar pasand na aaye to?', a: '7 din ke andar easy return/exchange. Bas humein WhatsApp karein.' },
   ],
-  newsletter: {
-    eyebrow: 'Members only', heading: 'Get 10% off your first order',
-    text: 'Join the Améza circle for early access to drops and private offers.', button: 'Get my code',
-  },
   video: {
     eyebrow: 'AMÉZA · Brand film', heading: 'Experience Drift', caption: 'Drift by Améza',
     videoUrl: '', videoFile: '', posterImage: '',
@@ -223,7 +216,7 @@ const baseContent = {
   pdp: {
     score: '4.9', count: '126', longevity: 90, projection: 80, freshness: 88,
     howto: 'Spray 2-3 times on pulse points — neck, wrists and behind the ears — from 15 cm away. Do not rub. For longer wear, apply on moisturised skin.',
-    shipping: 'Free delivery on orders above Rs 5,000. Standard delivery 2-4 working days. Cash on delivery available. Easy 7-day return or exchange on unopened items.',
+    shipping: 'Delivery charges vary by city and are shown at checkout. Standard delivery 2-4 working days. Cash on delivery available. Easy 7-day return or exchange on unopened items.',
     notes: [
       { name: 'Grapefruit', key: 'grapefruit', group: 'Top Notes', pct: 85 },
       { name: 'Lemon', key: 'lemon', group: 'Top Notes', pct: 70 },
@@ -247,7 +240,7 @@ const baseContent = {
     ],
   },
   trust: [
-    { icon: '🚚', text: 'Free delivery over Rs 5,000' }, { icon: '💵', text: 'Cash on delivery' },
+    { icon: '🚚', text: 'Delivery across Pakistan' }, { icon: '💵', text: 'Cash on delivery' },
     { icon: '🔄', text: '7-day easy returns' }, { icon: '✅', text: '100% authentic' },
     { icon: '⚡', text: 'Ships in 24 hours' }, { icon: '🎁', text: 'Free gift wrap' },
   ],
@@ -269,12 +262,12 @@ const baseContent = {
   home: {
     bestsellers: { eyebrow: 'Bestsellers', heading: 'The Signature Range', collection: 'all', layout: 'standard', limit: 8, bg: '#1c2a55' },
     newArrivals: { eyebrow: 'Just dropped', heading: 'New Arrivals', collection: 'all', layout: 'tall', limit: 8, bg: '#1c2a55' },
-    sectionOrder: ['hero', 'trust', 'tiles', 'moods', 'bestsellers', 'offer', 'video', 'newArrivals', 'reviews', 'faq', 'newsletter'],
-    sectionVisibility: { hero: true, trust: true, tiles: true, moods: true, bestsellers: true, offer: true, video: true, newArrivals: true, reviews: true, faq: true, newsletter: true },
+    sectionOrder: ['hero', 'trust', 'tiles', 'moods', 'bestsellers', 'offer', 'video', 'newArrivals', 'reviews', 'faq'],
+    sectionVisibility: { hero: true, trust: true, tiles: true, moods: true, bestsellers: true, offer: true, video: true, newArrivals: true, reviews: true, faq: true },
   },
   pageSections: {
-    aboutOrder: ['about', 'values', 'video', 'reviews', 'newsletter'],
-    aboutVisibility: { about: true, values: true, video: true, reviews: true, newsletter: true },
+    aboutOrder: ['about', 'values', 'video', 'reviews'],
+    aboutVisibility: { about: true, values: true, video: true, reviews: true },
     contactOrder: ['contact', 'faq'],
     contactVisibility: { contact: true, faq: true },
     productOrder: ['main', 'story', 'video', 'reviews', 'recommendations'],
@@ -298,7 +291,6 @@ export const tiles = createEditableProxy(baseContent.tiles, 'tiles');
 export const offer = createEditableProxy(baseContent.offer, 'offer');
 export const reviews = createEditableProxy(baseContent.reviews, 'reviews');
 export const faq = createEditableProxy(baseContent, 'root').faq;
-export const newsletter = createEditableProxy(baseContent.newsletter, 'newsletter');
 export const video = createEditableProxy(baseContent.video, 'video');
 export const about = createEditableProxy(baseContent.about, 'about');
 export const values = createEditableProxy(baseContent.values, 'values');

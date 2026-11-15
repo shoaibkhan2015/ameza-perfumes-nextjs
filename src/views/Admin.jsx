@@ -8,6 +8,7 @@ import { discountedPrice, isValidDiscountPercent } from '../lib/pricing.js';
 import { applySiteAppearance, getSiteContentSnapshot, setSiteContentOverrides } from '../data/siteContent.js';
 import SiteContentEditor from '../components/SiteContentEditor.jsx';
 import AdminReviews from '../components/AdminReviews.jsx';
+import AdminShipping from '../components/AdminShipping.jsx';
 import { uploadBrandVideo } from '../lib/brand-video.js';
 import { prepareCollectionImage } from '../lib/collection-images.js';
 import '../styles/admin.css';
@@ -616,6 +617,7 @@ export default function Admin() {
         <div className="admin-header__actions"><a href="/">View storefront</a><button className="admin-button admin-button--quiet" onClick={() => signOut().catch(signOutError => setError(errorMessage(signOutError)))}>Sign out</button></div>
       </header>
       <nav className="admin-tabs" aria-label="Dashboard sections">
+        <button className={section === 'shipping' ? 'is-active' : ''} onClick={() => setSection('shipping')}>Shipping Settings</button>
         <button className={section === 'reviews' ? 'is-active' : ''} onClick={() => setSection('reviews')}>Reviews</button>
         <button className={section === 'products' ? 'is-active' : ''} onClick={() => setSection('products')}>Perfumes <span>{products.length}</span></button>
         <button className={section === 'collections' ? 'is-active' : ''} onClick={() => setSection('collections')}>Collections <span>{collections.length}</span></button>
@@ -630,7 +632,7 @@ export default function Admin() {
       {notice && <p className="admin-alert admin-alert--success" role="status">{notice}</p>}
       {storeWarning && <p className="admin-alert admin-alert--error" role="alert">{storeWarning}</p>}
 
-      {section === 'reviews' ? <AdminReviews products={products} /> : section === 'products' ? (
+      {section === 'shipping' ? <AdminShipping /> : section === 'reviews' ? <AdminReviews products={products} /> : section === 'products' ? (
         <div className="admin-products">
           <section className="admin-panel admin-product-form">
             <div className="admin-panel__heading"><div><p className="admin-eyebrow">{selected ? 'Edit listing' : 'Catalogue'}</p><h2>{selected ? 'Edit perfume' : 'Add a perfume'}</h2></div>
@@ -915,12 +917,8 @@ export default function Admin() {
               <label>Offer text<textarea rows="3" value={contentForm.offer.text} onChange={event => setContentForm({ ...contentForm, offer: { ...contentForm.offer, text: event.target.value } })} /></label>
             </section>
             <section className="admin-content-group" aria-labelledby="admin-content-footer">
-              <h3 id="admin-content-footer">Footer &amp; newsletter</h3>
+              <h3 id="admin-content-footer">Footer</h3>
               <label>Footer introduction<textarea rows="3" value={contentForm.footer.about} onChange={event => setContentForm({ ...contentForm, footer: { ...contentForm.footer, about: event.target.value } })} /></label>
-              <div className="admin-fields-row">
-              <label>Newsletter heading<input value={contentForm.newsletter.heading} onChange={event => setContentForm({ ...contentForm, newsletter: { ...contentForm.newsletter, heading: event.target.value } })} /></label>
-              <label>Newsletter text<input value={contentForm.newsletter.text} onChange={event => setContentForm({ ...contentForm, newsletter: { ...contentForm.newsletter, text: event.target.value } })} /></label>
-              </div>
             </section>
             <section className="admin-content-group" aria-labelledby="admin-content-about">
               <h3 id="admin-content-about">About your brand</h3>
