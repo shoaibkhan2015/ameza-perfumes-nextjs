@@ -2,6 +2,7 @@ import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Countdown from './Countdown.jsx';
+import ProductGallery from './ProductGallery.jsx';
 import CustomerReviews, { ReviewRating } from './CustomerReviews.jsx';
 import { useCart } from '../lib/cart.jsx';
 import { bottleKey, bottleUrl, discountPct, money } from '../lib/format.js';
@@ -36,8 +37,6 @@ export function PdpMain({ product, reviewFeed }) {
   useEffect(() => setVid(product.selectedVariantId), [product.id, product.selectedVariantId]);
   const v = product.variants.find(x => x.id === vid) || product.variants[0];
   const [qty, setQty] = useState(1);
-  const [slide, setSlide] = useState(0);
-  const imgs = product.images;
 
   const ctaRef = useRef(null), barRef = useRef(null);
   useEffect(() => {      // sticky "add to cart" bar appears when the main button scrolls off the top
@@ -61,16 +60,7 @@ export function PdpMain({ product, reviewFeed }) {
       <section className="am-sec" style={{ paddingTop: 'clamp(24px,4vw,48px)' }}><div className="am-wrap">
         <nav className="pdp-bc"><Link href="/">Home</Link> / <Link href="/collections/all">Shop</Link> / {product.title}</nav>
         <div className="pdp">
-          <div className="pdp-gal" data-reveal>
-            <div className="pdp-main" onPointerMove={e => { const m = e.currentTarget, r = m.getBoundingClientRect(); m.style.setProperty('--zx', ((e.clientX - r.left) / r.width) * 100 + '%'); m.style.setProperty('--zy', ((e.clientY - r.top) / r.height) * 100 + '%'); }}>
-              {imgs.length
-                ? imgs.map((u, i) => <div key={i} className={'pdp-slide' + (i === slide ? ' on' : '')}><img src={u} alt={product.title} /></div>)
-                : <div className="pdp-slide on"><div className="pdp-demo" style={{ '--bot': `url('${bottleUrl(product.handle)}')` }} /></div>}
-            </div>
-            <div className="pdp-thumbs">
-              {imgs.map((u, i) => <button key={i} type="button" className={'pdp-th' + (i === slide ? ' on' : '')} aria-label={`Image ${i + 1}`} onClick={() => setSlide(i)}><img src={u} alt="" loading="lazy" /></button>)}
-            </div>
-          </div>
+          <ProductGallery key={product.id} product={product} />
           <div className="pdp-info" data-reveal style={{ '--i': 2 }}>
             <p className="pdp-eb">{product.vendor}{product.productType && ` · ${product.productType}`}</p>
             <h1 className="pdp-title">{product.title}</h1>

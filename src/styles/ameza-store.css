@@ -58,7 +58,19 @@
 .pdp-bc{font-size:12px;opacity:.6;margin-bottom:18px;letter-spacing:.06em}.pdp-bc a{color:#fff}
 .pdp-gal{position:sticky;top:76px}@media(max-width:860px){.pdp-gal{position:static}}
 .pdp-main{aspect-ratio:4/5;border-radius:26px;overflow:hidden;position:relative;background:radial-gradient(circle at 50% 38%,#1d4ea0,#05070d 82%);border:1px solid rgba(232,200,114,.18)}
-.pdp-slide{position:absolute;inset:0;opacity:0;transition:opacity .5s;pointer-events:none}.pdp-slide.on{opacity:1;pointer-events:auto}
+.pdp-slide{position:absolute;inset:0;visibility:hidden;pointer-events:none}.pdp-slide.on{visibility:visible;pointer-events:auto}
+.pdp-slide.leaving{visibility:visible}
+.pdp-slide.on.animated{animation:pdp-slide-in .4s ease both}
+.pdp-slide.leaving.animated{animation:pdp-slide-out .4s ease both}
+@keyframes pdp-slide-in{from{transform:translateX(var(--slide-from))}to{transform:translateX(0)}}
+@keyframes pdp-slide-out{from{transform:translateX(0)}to{transform:translateX(var(--slide-to));visibility:hidden}}
+.pdp-main{touch-action:pan-y pinch-zoom}
+.pdp-arrow{position:absolute;z-index:2;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid rgba(184,138,46,.5);border-radius:50%;background:rgba(255,250,240,.94);color:#302716;box-shadow:0 2px 10px #0003;cursor:pointer;font-size:34px;line-height:1}
+.pdp-arrow:hover{background:#fff4d8}
+.pdp-arrow-prev{left:12px}.pdp-arrow-next{right:12px}
+.pdp-arrow:focus-visible,.pdp-th:focus-visible,.pdp-main:focus-visible{outline:3px solid #926514;outline-offset:-5px}
+.pdp-gallery-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.pdp-slide.on.animated,.pdp-slide.leaving.animated{animation:none}.pdp-slide.leaving{visibility:hidden}.pdp-slide img{transition:none}}
 .pdp-slide img{width:100%;height:100%;object-fit:cover;transition:transform .5s;transform-origin:var(--zx,50%) var(--zy,50%)}
 .pdp-demo{position:absolute;inset:6% 4%;background:var(--bot) center/contain no-repeat;filter:drop-shadow(0 26px 30px rgba(0,0,0,.6));transition:transform .5s;transform-origin:var(--zx,50%) var(--zy,50%)}
 @media(hover:hover){.pdp-main:hover img,.pdp-main:hover .pdp-demo{transform:scale(1.5)}}
